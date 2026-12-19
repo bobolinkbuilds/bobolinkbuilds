@@ -1,0 +1,17 @@
+---
+layout: default
+---
+
+<a class="skip" href="#main">Skip to content</a>
+{% include catio-nav.html %}
+
+<main id="main">
+	{% if page.breadcrumb %}
+		{% include catio-breadcrumb.html %}
+	{% endif %}
+	{{ content }}
+	{% include catio-contact.html %}
+</main>
+{% include catio-footer.html %}
+{% include catio-lightbox.html %}
+<script src="{{ '/catios/assets/js/catios.js' | relative_url }}" defer></script>

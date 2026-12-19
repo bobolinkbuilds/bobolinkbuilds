@@ -1,0 +1,15 @@
+---
+layout: default
+---
+
+<a class="skip-link" href="#home">Skip to content</a>
+{% include main-nav.html %}
+
+<main id="home" tabindex="-1">
+	{{ content }}
+	{% include main-contact.html %}
+</main>
+{% include main-footer.html %}
+{% include bootstrap-js.html %}
+{% include main-lightbox.html %}
+<script src="{{ '/js/main.js' | relative_url }}"></script>

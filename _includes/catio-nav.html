@@ -1,0 +1,17 @@
+<header class="site-header">
+	<div class="masthead">
+		<a class="brand-logo" href="{{ '/catios/' | relative_url }}" aria-label="Bobolink Catios home">
+			<img src="{{ '/catios/assets/images/bobolink-emblem.webp' | relative_url }}" alt="" width="62" height="62">
+			<span class="brand-type">BOBOLINK CATIOS<small>By {{ site.data.business.name | escape }}</small></span>
+		</a>
+		<button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false">Menu ☰</button>
+		<nav class="navigation" id="nav" aria-label="Catio navigation">
+			{% for item in site.data.catio_navigation %}
+				<a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label | escape }}</a>
+			{% endfor %}
+			<a class="main-site" href="{{ '/' | relative_url }}">Main site</a>
+			<a class="nav-cta" href="#contact">Contact</a>
+			<div class="nav-meta">{{ site.data.business.location }} · Oregon CCB #{{ site.data.business.ccb }}</div>
+		</nav>
+	</div>
+</header>

@@ -1,0 +1,35 @@
+<header class="nav-shell sticky-top">
+	<nav aria-label="Main navigation" class="navbar navbar-expand-xl container-fluid editorial-nav">
+		<a class="navbar-brand brand" href="#home">
+			<img class="brand-emblem" src="{{ '/images/bobolink-emblem.png' | relative_url }}" alt="" width="86" height="86">
+			<span class="brand-name">BOBOLINK<small>CONSTRUCTION LLC</small></span>
+		</a>
+		<div class="masthead-meta">{{ site.data.business.location }}<br>Residential &amp; commercial design-build<br>Oregon CCB #{{ site.data.business.ccb }}</div>
+		<button class="navbar-toggler mobile-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+		<div class="collapse navbar-collapse" id="nav">
+			<ul class="navbar-nav">
+				<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+				<li class="nav-item dropdown">
+					<button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Specialties</button>
+					<ul class="dropdown-menu">
+						<li><a class="dropdown-item" href="#specialties">All specialties</a></li>
+						<li>
+							<hr class="dropdown-divider">
+						</li>
+						<li><a class="dropdown-item" href="#design-build">Design-Build</a></li>
+						<li><a class="dropdown-item" href="#catios">Behavior-First Catios</a></li>
+						<li><a class="dropdown-item" href="{{ '/catios/' | relative_url }}">Dedicated catio website</a></li>
+						<li><a class="dropdown-item" href="#fences">Fences &amp; Gates</a></li>
+						<li><a class="dropdown-item" href="#painting">Interior Painting &amp; Architectural Murals</a></li>
+						<li><a class="dropdown-item" href="#crawlspace">Crawlspace Encapsulation</a></li>
+					</ul>
+				</li>
+				<li class="nav-item"><a class="nav-link" href="#approach">Capabilities</a></li>
+				<li class="nav-item"><a class="nav-link" href="#portfolio">Featured Works</a></li>
+				<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+				<li class="nav-item nav-cta"><a class="btn btn-cedar" href="#contact">Contact</a></li>
+			</ul>
+			<div class="mobile-masthead-meta d-xl-none">{{ site.data.business.location }}<br>Residential &amp; commercial design-build<br>Oregon CCB #{{ site.data.business.ccb }}</div>
+		</div>
+	</nav>
+</header>

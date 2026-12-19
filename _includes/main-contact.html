@@ -1,0 +1,33 @@
+<section class="cta section-pad" id="contact">
+	<div class="container">
+		<div class="row g-5 align-items-center">
+			<div class="col-lg-5">
+				<div class="eyebrow mb-3">Contact</div>
+				<h2 class="display-serif section-title">What are you imagining?</h2>
+				<p class="mt-4 contact-copy">A space for your business. A more beautiful home. An outdoor world for your cats. A gate unlike any other. Whatever you have in mind, tell us about it. We'd love to explore what is possible with you.</p>
+				<div class="contact-mark contact-mark-small mt-4">
+					<img
+						src="{{ '/images/bobolink-emblem.png' | relative_url }}"
+						width="330"
+						height="330"
+						alt=""
+						loading="lazy"
+					>
+				</div>
+			</div>
+			<div class="col-lg-6 offset-lg-1">
+				<address class="contact-methods">
+					<div class="contact-method">
+					<span class="eyebrow">Email</span>
+					<a class="contact-value" href="mailto:{{ site.data.business.email }}">{{ site.data.business.email }}</a>
+					</div>
+					<div class="contact-method">
+						<span class="eyebrow">Call or text</span>
+						<a class="contact-value" href="tel:{{ site.data.business.phone_uri }}">{{ site.data.business.phone_display }}</a>
+						<div><a class="contact-text-link" href="sms:{{ site.data.business.phone_uri }}">Send a text message</a></div>
+					</div>
+				</address>
+			</div>
+		</div>
+	</div>
+</section>

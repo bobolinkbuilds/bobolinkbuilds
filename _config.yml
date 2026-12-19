@@ -1,0 +1,13 @@
+title: Bobolink Construction LLC
+url: https://bobolinkbuilds.com
+baseurl: ''
+encoding: utf-8
+markdown: kramdown
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+  - vendor
+  - node_modules
+  - script
