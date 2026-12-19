@@ -14,7 +14,7 @@ Extract this ZIP. Copy the **contents** of the `bobolink-one-page` folder to the
 
 - `index.html`: page content and layout.
 - `css/style.css`: custom theme, layouts, gallery styling and responsive rules.
-- `js/main.js`: mobile navigation, inquiry form behavior, and accessible enlargement for specialty and featured-work gallery photos.
+- `js/main.js`: mobile navigation and accessible enlargement for specialty and featured-work gallery photos.
 - `images/bobolink-emblem.png`: company emblem.
 - `images/hero/`: original photograph of the hand-painted Bobolink sign.
 - `images/about/`: founder working on a fence.
@@ -41,8 +41,6 @@ Project-specific scope is described as in progress rather than certified as comp
 
 General guidance on moisture control and energy efficiency was checked against the U.S. Department of Energy’s [Unvented, Conditioned Crawlspaces](https://www.energy.gov/cmei/buildings/articles/unvented-conditioned-crawlspaces-building-america-top-innovation) and [Crawlspace: Capillary Break at Crawlspace Floors](https://bsesc.energy.gov/energy-basics/crawlspace-capillary-break-crawlspace-floors). The page makes no fixed savings claim.
 
-## Contact form setup
+## Direct contact
 
-The inquiry form posts to FormSubmit (https://formsubmit.co/) and sends submissions to bobolinkbuilds@gmail.com. It includes project type, optional budget range, contact preferences and conditional contact details (email always required, phone required only for call or text). Email format is checked on leaving the field or submitting, not during typing. Dani's direct contact address is dani@bobolinkbuilds.com.
-
-After publishing, submit one test inquiry from the live website. Check the Gmail inbox (and spam folder) for the FormSubmit activation message, confirm it, and test the form again. The form does not send directly from GitHub Pages; FormSubmit processes and delivers the submissions. Spam protection remains enabled. The default FormSubmit thank-you page is used.
+The contact section uses direct email, phone and SMS links (dani@bobolinkbuilds.com and (541) 357-6791). No external form service or submission backend is required. Test the links on desktop and mobile after publishing.
