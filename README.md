@@ -1,6 +1,6 @@
-# Bobolink Construction + Bobolink Catios
+# Bobolink Construction
 
-This Jekyll project replaces the previous static-only package. It preserves the original main site and all six catio pages, photos, responsive WebP image sets, dark editorial theme, field notes, photo enlargement and direct email and phone contact. Bootstrap 5.3.6 remains CDN-hosted, with no Node.js or npm build required.
+This Jekyll project serves the Bobolink Construction website, including the dark editorial design, photographs, field notes, galleries and direct contact information. The dedicated catio website now lives at https://eugenecatio.com/. Bootstrap 5.3.6 remains CDN-hosted, with no Node.js or npm build required.
 
 ## Local development (macOS)
 
@@ -12,14 +12,14 @@ brew install ruby
 
 Follow Homebrew's printed PATH instructions so your shell uses the installed Ruby rather than macOS's system Ruby. Verify `ruby -v` and `bundle -v`. If Bundler is missing, run `gem install bundler` using the installed Ruby (not sudo).
 
-Extract the ZIP and open Terminal in the extracted project folder.
+Open Terminal in the local GitHub repository folder.
 
 ```sh
 bundle install
 bundle exec jekyll serve --livereload
 ```
 
-Open http://localhost:4000/ for the main site and http://localhost:4000/catios/ for the dedicated catio site. Edit the source files; Jekyll rebuilds them when you save. Restart the server after changing `_config.yml` or gem dependencies. Do not edit the generated `_site/` folder.
+Open http://localhost:4000/ for the main site and http://localhost:4000/catios/ to test the redirect to Eugene Catio. Edit the source files; Jekyll rebuilds them when you save. Restart the server after changing `_config.yml` or gem dependencies. Do not edit the generated `_site/` folder.
 
 For a production build:
 
@@ -38,33 +38,33 @@ The HTML templates, stylesheets, JavaScript, and sitemap use tabs for indentatio
 
 - `_config.yml`: canonical production URL, base path and build settings.
 - `_data/business.yml`: business contact information, location and CCB number used by the shared templates.
-- `_data/catio_navigation.yml`: catio menu links and labels.
+- `_data/catio_navigation.yml`: legacy catio menu data retained for reference.
 - `_layouts/default.html`: HTML document shell.
-- `_layouts/main.html` and `_layouts/catio.html`: the two page families.
+- `_layouts/main.html`: main construction website.
+- `_layouts/catio-redirect.html`: lightweight instant redirects from old catio pages, with a manual link if redirects are disabled.
+- `_layouts/catio.html`: legacy catio layout retained for reference.
 - `_includes/`: shared main and catio navigation, footers, contact sections, photo dialogs, Bootstrap CDN links, metadata and catio JSON-LD.
 - `index.html`: construction homepage content.
-- `catios/index.html`: dedicated catio homepage.
-- `catios/window-catios/index.html`, `catios/patio-catios/index.html`, `catios/behavior-first-design/index.html`, `catios/projects/index.html`, `catios/planning-and-cost/index.html`: individual content pages and their front matter.
-- `css/`, `js/`, `images/` and `catios/assets/`: existing styling, scripts and real photographs.
+- `catios/index.html` and `catio/index.html`: redirects to the Eugene Catio homepage.
+- `catios/window-catios/index.html`, `catios/patio-catios/index.html`, `catios/behavior-first-design/index.html`, `catios/projects/index.html`, `catios/planning-and-cost/index.html`: permanent-intent redirects to the corresponding pages on Eugene Catio.
+- `css/`, `js/`, `images/` and `catios/assets/`: existing styling, scripts and real photographs. Keep `/css/style.css` and `/catios/assets/images/bobolink-emblem.webp` available, as Eugene Catio uses these shared resources.
 - `sitemap.xml` and `robots.txt`: generated from page metadata and the canonical domain.
-- `script/check-site.py`: dependency-free check of a production build's internal links, image references, canonical URLs, JSON-LD and sitemap.
+- `script/check-site.py`: dependency-free check of a production build's internal links, image references, canonical URLs, legacy redirects, JSON-LD and sitemap.
 
-Each page has YAML front matter at the top. Edit its body to change page-specific content. Edit a shared include once to change every page that uses it. To add a catio page, create a directory with an index.html containing front matter like an existing catio page, give it a unique permalink, title, description, sharing image and service_name, then add the URL to the navigation data if appropriate. Set sitemap: true to include it in the generated sitemap.
+Each page has YAML front matter at the top. Edit the main page body to change the construction website, and edit shared includes to reuse components. Develop new catio content in the separate Eugene Catio repository. Keep legacy BB catio redirect pages available and excluded from the BB sitemap (`sitemap: false`). Set `sitemap: true` only for canonical BB pages.
 
-## Move the existing GitHub Pages site to Jekyll
+## Publishing and maintaining the site
 
-1. Back up or commit the current repository before changing it. If the live site has edits beyond the prior saved package, merge them before replacing files.
-2. Extract the ZIP. Copy the contents of the extracted project folder into the existing repository's publishing directory, not the enclosing ZIP folder. Keep the existing CNAME file if there is one.
-3. **Delete the old .nojekyll file from the repository.** It is not included in this package, and leaving an old copy would disable Jekyll processing for branch publishing.
-4. Commit and push the Jekyll sources, including directories whose names start with an underscore. Do not commit `_site/`.
-5. In the repository Settings > Pages, confirm that the publishing source is set to Deploy from a branch and points to the branch and folder containing this source. If you already use a custom GitHub Actions workflow, adapt that workflow to build Jekyll instead of uploading the raw source.
-6. Wait for the Pages deployment to complete. Review all seven live pages, mobile navigation, galleries, contact links and sitemap.
+1. Create a review branch before changing production.
+2. Test the Jekyll build and run `python3 script/check-site.py _site`.
+3. Merge the reviewed change into `main`; GitHub Pages publishes from the repository root.
+4. Wait for deployment. Check the BB homepage, mobile navigation, galleries, and contact links. Follow every old catio address to ensure it goes to the matching Eugene Catio page.
 
-The package assumes the canonical production domain remains `https://bobolinkbuilds.com` and the catio site remains at `/catios/`. The configuration can be changed in `_config.yml` if you move the project. An alternate domain such as bobolinkcatios.com can redirect to the canonical catio homepage; do not serve duplicate indexable versions at both domains without a considered domain migration.
+The construction site's canonical domain is `https://bobolinkbuilds.com`. The dedicated catio canonical domain is `https://eugenecatio.com`. GitHub Pages uses static HTML, so the migration uses instant meta refresh plus a canonical link and a manual fallback link, rather than an HTTP 301 status.
 
 ## SEO and content notes
 
-The original catio guide and its linked feline welfare and wildlife references are preserved. Titles, descriptions, sharing metadata, canonical tags and structured data are generated from page front matter and shared business information. The sitemap lists each page with sitemap: true. Submit the production sitemap in Google Search Console and verify indexing after publication. No guarantee of search ranking is implied.
+The original detailed catio guide and its linked feline welfare and wildlife references are maintained on Eugene Catio. The BB homepage retains its brief catio specialty introduction and links there directly. Old BB catio URLs point to their equivalent EC URLs through instant redirects and matching canonicals; the BB sitemap lists only canonical BB pages. Submit the appropriate sitemap for each domain in Google Search Console and monitor indexing after publication. No guarantee of search ranking is implied.
 
 The office build-out remains described as in progress rather than certified complete. The approved project documents govern its construction. The crawlspace copy avoids a fixed energy-savings promise. Relevant references:
 
