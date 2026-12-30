@@ -62,6 +62,10 @@ Each page has YAML front matter at the top. Edit the main page body to change th
 
 The construction site's canonical domain is `https://bobolinkbuilds.com`. The dedicated catio canonical domain is `https://eugenecatio.com`. GitHub Pages uses static HTML, so the migration uses instant meta refresh plus a canonical link and a manual fallback link, rather than an HTTP 301 status.
 
+## Analytics
+
+Google Analytics 4 uses the `google_analytics_id` in `_config.yml` and the shared `_includes/analytics.html` template. It loads only in production builds on the public Bobolink domain, not on localhost or the legacy catio redirects. Advertising signals and ad personalization are disabled in the tag. The `contact_click` event records email, phone or text link clicks using the `contact_method` parameter; it indicates contact intent, not a completed call or email. After publishing, open the public site and verify traffic in GA4 Realtime. A separate property and measurement ID are used for Eugene Catio.
+
 ## SEO and content notes
 
 The original detailed catio guide and its linked feline welfare and wildlife references are maintained on Eugene Catio. The BB homepage retains its brief catio specialty introduction and links there directly. Old BB catio URLs point to their equivalent EC URLs through instant redirects and matching canonicals; the BB sitemap lists only canonical BB pages. Submit the appropriate sitemap for each domain in Google Search Console and monitor indexing after publication. No guarantee of search ranking is implied.

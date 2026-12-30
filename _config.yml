@@ -3,6 +3,8 @@ url: https://bobolinkbuilds.com
 baseurl: ''
 encoding: utf-8
 markdown: kramdown
+# Google Analytics 4 (production site only).
+google_analytics_id: G-C901B6JLSC
 exclude:
   - Gemfile
   - Gemfile.lock
